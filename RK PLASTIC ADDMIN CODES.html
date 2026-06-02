@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel - R.k Plastic</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="top-nav">
+      <nav>
+        <ul>
+          <li><a href="index.html">home page</a></li>
+          <li><a href="about.html">about us</a></li>
+          <li><a href="gallery.html">product gallery</a></li>
+          <li><a href="contact.html">contect us</a></li>
+          <li><a href="signin.html">sig in</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <section class="page-header">admin panel</section>
+
+    <section class="content-box admin-editor">
+      <div id="adminMessage" class="form-message">Admin panel loaded. All changes save instantly!</div>
+
+      <h3>🎨 Preview</h3>
+      <div class="admin-preview">
+        <div class="admin-preview-content">
+          <h4 id="previewBrandName">R.k Plastic</h4>
+          <p id="previewSubtitle">best acrylic handycrafts</p>
+          <p id="previewCaption">Like Boxes, Shieds, Domation Boxes, etc</p>
+          <p id="previewBottomText">on demand and costum sizes are avaliable</p>
+        </div>
+      </div>
+
+      <h3>📝 Edit Site Text</h3>
+      <label>Brand name: <input id="brandName" type="text" /></label>
+      <label>Hero subtitle: <input id="heroSubtitle" type="text" /></label>
+      <label>Hero caption: <input id="heroCaption" type="text" /></label>
+      <label>Hero bottom text: <input id="heroBottom" type="text" /></label>
+
+      <h3>🎨 Text Style</h3>
+      <label>Font family:
+        <select id="fontFamily">
+          <option value="Arial, sans-serif">Arial</option>
+          <option value="Georgia, serif">Georgia</option>
+          <option value="'Segoe UI', Tahoma, Geneva, Verdana, sans-serif">Segoe UI</option>
+          <option value="'Courier New', monospace">Courier New</option>
+          <option value="'Trebuchet MS', sans-serif">Trebuchet</option>
+        </select>
+      </label>
+      <label>Hero font size (18-72): <input type="number" id="heroFontSize" min="18" max="72" /></label>
+      <label>Body font size (12-30): <input type="number" id="bodyFontSize" min="12" max="30" /></label>
+      <label>Text color: <input type="color" id="textColor" /></label>
+
+      <h3>📄 About Page Content</h3>
+      <textarea id="aboutText" rows="8" placeholder="Add about page content here..."></textarea>
+
+      <h3>📞 Contact Page Content</h3>
+      <textarea id="contactText" rows="6" placeholder="Add contact page content here..."></textarea>
+
+      <h3>🖼️ Background Image</h3>
+      <input type="file" id="bgUpload" accept="image/*" />
+      <p style="color: #999; font-size: 0.9rem;">Upload a background image for the hero section</p>
+
+      <h3>🛍️ Products</h3>
+      <div id="productsEditor"></div>
+      <button id="addProduct" class="admin-button">➕ Add New Product</button>
+
+      <div style="margin-top: 25px; padding-top: 20px; border-top: 1px solid rgba(45, 134, 89, 0.3);">
+        <button id="saveChanges" class="admin-button">💾 Save Changes</button>
+        <button id="logoutBtn" class="admin-button" style="background: #c23232;">🚪 Logout</button>
+      </div>
+    </section>
+  </div>
+  <script src="admin.js"></script>
+</body>
+</html>
+

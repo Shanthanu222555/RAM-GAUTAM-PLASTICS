@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In - R.k Plastic</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="top-nav">
+      <nav>
+        <ul>
+          <li><a href="index.html">home page</a></li>
+          <li><a href="about.html">about us</a></li>
+          <li><a href="gallery.html">product gallery</a></li>
+          <li><a href="contact.html">contect us</a></li>
+          <li><a href="signin.html" class="active">sig in</a></li>
+        </ul>
+      </nav>
+    </header>
+    <section class="content-box admin-editor">
+      <h2>Admin Sign In</h2>
+      <p>Use the admin email to access the editing panel.</p>
+      <label>Email address:
+        <input id="emailInput" type="email" placeholder="admin@example.com" />
+      </label>
+      <button id="signInBtn" class="admin-button">Sign In</button>
+      <div id="signinMessage" class="form-message" style="display:none"></div>
+    </section>
+  </div>
+
+  <script>
+    const ADMIN_EMAIL = "shanthanu.gatum.2000@gmail.com";
+    const ADMIN_KEY = "rkIsAdmin";
+    const messageEl = document.getElementById("signinMessage");
+    document.getElementById("signInBtn").addEventListener("click", () => {
+      const email = document.getElementById("emailInput").value.trim().toLowerCase();
+      if (email === ADMIN_EMAIL) {
+        localStorage.setItem(ADMIN_KEY, "true");
+        messageEl.style.display = "block";
+        messageEl.textContent = "Signed in as admin. Redirecting to admin panel...";
+        setTimeout(() => window.location.href = "RK PLASTIC ADDMIN CODES.html", 600);
+      } else {
+        messageEl.style.display = "block";
+        messageEl.textContent = "Access denied. Use the admin email to sign in.";
+      }
+    });
+  </script>
+</body>
+</html>
